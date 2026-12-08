@@ -1,0 +1,305 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO (REGLA 60-30-10)
+   Modifica solo estos 3 colores el día del examen según tu paleta elegida.
+   ========================================================================== */
+:root {
+  /* 60% Color Dominante (Fondos principales) */
+  --color-60-bg: #f8fafc;
+  --color-60-surface: #ffffff;
+
+  /* 30% Color Secundario (Estructura, textos, encabezados, bordes) */
+  --color-30-primary: #1e293b;
+  --color-30-muted: #475569;
+  --color-30-border: #cbd5e1;
+
+  /* 10% Color de Acento (CTAs, estados activos, alertas clave, foco) */
+  --color-10-accent: #2563eb;
+  --color-10-accent-hover: #1d4ed8;
+  --color-10-accent-soft: #eff6ff;
+
+  /* Estados semánticos */
+  --color-success: #15803d;
+  --color-error: #b91c1c;
+
+  /* Tipografía y Espaciado */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.375rem;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --container-max: 1120px;
+}
+
+/* ==========================================================================
+   2. RESET MODERNO Y ACCESIBILIDAD BASE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-60-bg);
+  color: var(--color-30-primary);
+  line-height: 1.6;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Foco visible obligatorio para navegación por teclado (WCAG) */
+:focus-visible {
+  outline: 3px solid var(--color-10-accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   3. HEADER Y NAVEGACIÓN ENTRE LAS 3 INTERFACES
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-60-surface);
+  border-bottom: 1px solid var(--color-30-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  & .header-inner {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  & .brand {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--color-30-primary);
+    text-decoration: none;
+  }
+}
+
+.main-nav {
+  & ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  & a {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--color-30-muted);
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+      background-color: var(--color-60-bg);
+      color: var(--color-30-primary);
+    }
+
+    &[aria-current="page"] {
+      background-color: var(--color-10-accent);
+      color: #ffffff;
+    }
+  }
+}
+
+/* ==========================================================================
+   4. LAYOUT PRINCIPAL Y CONTAINER QUERIES
+   ========================================================================== */
+.main-content {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 2rem 1.25rem;
+  flex: 1;
+  display: grid;
+  gap: 2rem;
+}
+
+.hero-section {
+  background-color: var(--color-60-surface);
+  border: 1px solid var(--color-30-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+
+  & .segment-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-10-accent);
+    background-color: var(--color-10-accent-soft);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  & h1 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  & p {
+    color: var(--color-30-muted);
+    max-width: 65ch;
+  }
+}
+
+/* Grid responsivo para tarjetas de funcionalidades */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.card-wrapper {
+  container-type: inline-size;
+}
+
+.card {
+  background-color: var(--color-60-surface);
+  border: 1px solid var(--color-30-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+
+  & h2, & h3 {
+    font-size: 1.15rem;
+    color: var(--color-30-primary);
+  }
+
+  & p {
+    color: var(--color-30-muted);
+    font-size: 0.95rem;
+  }
+}
+
+/* Adaptación mediante Container Query si la tarjeta es ancha */
+@container (min-width: 480px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   5. MÓDULO DE IA / INTERFAZ EMERGENTE (HUMAN-AI INTERACTION)
+   ========================================================================== */
+.ai-panel {
+  background-color: var(--color-10-accent-soft);
+  border: 1px solid var(--color-10-accent);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+
+  & .ai-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  & .ai-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: var(--color-10-accent);
+    color: #ffffff;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+
+  & .ai-output {
+    background-color: var(--color-60-surface);
+    border: 1px solid var(--color-30-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+
+  & .ai-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   6. BOTONES, FORMULARIOS Y FEEDBACK DE ESTADO
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-10-accent);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--color-10-accent-hover);
+  }
+}
+
+.btn-secondary {
+  background-color: var(--color-60-surface);
+  color: var(--color-30-primary);
+  border-color: var(--color-30-border);
+
+  &:hover {
+    background-color: var(--color-60-bg);
+  }
+}
+
+.status-message {
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-height: 1.4rem;
+
+  &.is-success { color: var(--color-success); }
+  &.is-error { color: var(--color-error); }
+}
+
+.site-footer {
+  background-color: var(--color-60-surface);
+  border-top: 1px solid var(--color-30-border);
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-30-muted);
+}

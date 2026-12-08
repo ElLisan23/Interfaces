@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segmento 3 | Plantilla HCI</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand">NombrePlataforma</a>
+      <nav class="main-nav" aria-label="Navegación entre interfaces">
+        <ul>
+          <li><a href="./index.html">Interfaz 1 (Seg. 1)</a></li>
+          <li><a href="./interfaz-2.html">Interfaz 2 (Seg. 2)</a></li>
+          <li><a href="./interfaz-3.html" aria-current="page">Interfaz 3 (Seg. 3)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-section">
+      <span class="segment-badge">Segmento 3</span>
+      <h1>Título Principal de la Interfaz 3</h1>
+      <p>Descripción breve orientada a la necesidad principal del tercer segmento.</p>
+    </section>
+
+    <section aria-labelledby="sec-func-3">
+      <h2 id="sec-func-3" class="sr-only">Funcionalidades clave</h2>
+      <div class="cards-grid">
+        <div class="card-wrapper">
+          <article class="card">
+            <div>
+              <h3>Funcionalidad 1</h3>
+              <p>Contenido específico del Segmento 3.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="demo-action" data-msg="Acción ejecutada en Segmento 3.">
+              Acción principal
+            </button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="card">
+            <div>
+              <h3>Funcionalidad 2</h3>
+              <p>Contenido específico del Segmento 3.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Comparación generada en Segmento 3.">
+              Comparar
+            </button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="card">
+            <div>
+              <h3>Funcionalidad 3</h3>
+              <p>Contenido específico del Segmento 3.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Privacidad actualizada en Segmento 3.">
+              Gestionar privacidad
+            </button>
+          </article>
+        </div>
+      </div>
+      <p id="action-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="ai-panel" aria-labelledby="ai-title-3">
+      <div class="ai-header">
+        <h2 id="ai-title-3">Asistencia Inteligente (Simulación)</h2>
+        <span class="ai-tag">Sugerido por IA</span>
+      </div>
+      <p><strong>Transparencia:</strong> El usuario verifica y decide antes de confirmar cualquier cambio.</p>
+      <div class="ai-output" id="ai-suggestion">
+        Sugerencia inicial generada por el sistema para el Segmento 3.
+      </div>
+      <div class="ai-controls">
+        <button type="button" class="btn btn-primary" data-ai="accept">Aceptar sugerencia</button>
+        <button type="button" class="btn btn-secondary" data-ai="regenerate">Otra opción</button>
+        <button type="button" class="btn btn-secondary" data-ai="dismiss">Descartar (Control manual)</button>
+      </div>
+      <p id="ai-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototipo Funcional UX/UI · Curso HCI for UX Design (1ASI0784)</p>
+  </footer>
+</body>
+</html>

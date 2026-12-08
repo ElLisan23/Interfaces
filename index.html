@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segmento 1 | Plantilla HCI</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand">NombrePlataforma</a>
+      <nav class="main-nav" aria-label="Navegación entre interfaces">
+        <ul>
+          <li><a href="./index.html" aria-current="page">Interfaz 1 (Seg. 1)</a></li>
+          <li><a href="./interfaz-2.html">Interfaz 2 (Seg. 2)</a></li>
+          <li><a href="./interfaz-3.html">Interfaz 3 (Seg. 3)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-section">
+      <span class="segment-badge">Segmento 1</span>
+      <h1>Título Principal de la Interfaz 1</h1>
+      <p>Descripción breve orientada a la necesidad principal de este segmento de usuarios.</p>
+    </section>
+
+    <section aria-labelledby="sec-funcionalidades">
+      <h2 id="sec-funcionalidades" class="sr-only">Funcionalidades clave</h2>
+      <div class="cards-grid">
+        <div class="card-wrapper">
+          <article class="card">
+            <div>
+              <h3>Funcionalidad 1</h3>
+              <p>Descripción concreta de la acción o información que resuelve el problema.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="demo-action" data-msg="Acción de Funcionalidad 1 ejecutada correctamente.">
+              Ejecutar acción
+            </button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="card">
+            <div>
+              <h3>Funcionalidad 2</h3>
+              <p>Descripción concreta de la segunda funcionalidad definida en papel.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Detalle de Funcionalidad 2 abierto.">
+              Ver detalle
+            </button>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="card">
+            <div>
+              <h3>Funcionalidad 3</h3>
+              <p>Descripción concreta de la tercera funcionalidad definida en papel.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Preferencia guardada en Funcionalidad 3.">
+              Configurar
+            </button>
+          </article>
+        </div>
+      </div>
+      <p id="action-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Módulo de Simulación de IA / Interfaz Emergente (Requisito del examen) -->
+    <section class="ai-panel" aria-labelledby="ai-title">
+      <div class="ai-header">
+        <h2 id="ai-title">Asistencia Inteligente (Simulación)</h2>
+        <span class="ai-tag">Sugerido por IA</span>
+      </div>
+      <p><strong>Transparencia:</strong> Esta recomendación se genera según tus preferencias actuales. Puedes aceptarla, editarla o descartarla.</p>
+      
+      <div class="ai-output" id="ai-suggestion">
+        Sugerencia inicial generada por el sistema para el Segmento 1.
+      </div>
+
+      <div class="ai-controls">
+        <button type="button" class="btn btn-primary" data-ai="accept">Aceptar sugerencia</button>
+        <button type="button" class="btn btn-secondary" data-ai="regenerate">Otra opción</button>
+        <button type="button" class="btn btn-secondary" data-ai="dismiss">Descartar (Control manual)</button>
+      </div>
+      <p id="ai-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototipo Funcional UX/UI · Curso HCI for UX Design (1ASI0784)</p>
+  </footer>
+</body>
+</html>
