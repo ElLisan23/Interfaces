@@ -3,93 +3,224 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Segmento 2 | Plantilla HCI</title>
+  <meta name="description" content="Ruta Fácil - Detalle de estaciones, restricciones, alertas en vivo y grupos de viajeros.">
+  <title>Ruta Fácil | Segmento 2: Estaciones y Comunidad</title>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/app.js" defer></script>
 </head>
-<body>
+<body data-page="seg2">
   <header class="site-header">
     <div class="header-inner">
-      <a href="./index.html" class="brand">NombrePlataforma</a>
-      <nav class="main-nav" aria-label="Navegación entre interfaces">
+      <a href="./index.html" class="brand" aria-label="Inicio Ruta Fácil">
+        <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284C7"/>
+          <path d="M12 6L7 30H29L24 6H12Z" fill="#111827"/>
+          <path d="M18 9V13M18 17V21M18 25V28" stroke="#F3F5F7" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>Ruta Fácil</strong>
+          <small>Movilidad Urbana Integrada</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación entre segmentos de usuario">
         <ul>
-          <li><a href="./index.html">Interfaz 1 (Seg. 1)</a></li>
-          <li><a href="./interfaz-2.html" aria-current="page">Interfaz 2 (Seg. 2)</a></li>
-          <li><a href="./interfaz-3.html">Interfaz 3 (Seg. 3)</a></li>
+          <li><a href="./index.html">Seg. 1 · Decisión Rápida</a></li>
+          <li><a href="./interfaz-2.html" aria-current="page">Seg. 2 · Estaciones y Avisos</a></li>
+          <li><a href="./interfaz-3.html">Seg. 3 · Guía Inclusiva</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="main-content">
-    <section class="hero-section">
-      <span class="segment-badge">Segmento 2</span>
-      <h1>Título Principal de la Interfaz 2</h1>
-      <p>Descripción breve orientada a la necesidad principal del segundo segmento.</p>
+    <!-- Identificación de Segmento -->
+    <section class="hero-section" aria-labelledby="hero-title-2">
+      <div class="hero-meta">
+        <span class="segment-badge">Segmento 2 · Pasajeros con poco tiempo de decisión</span>
+        <span class="context-pill">Monitoreo de estaciones, avisos y comunidad</span>
+      </div>
+      <h1 id="hero-title-2">Estado de estaciones, alertas en ruta y grupos activos</h1>
+      <p>Consulta restricciones y beneficios de cada paradero, recibe avisos desde el inicio hasta el final de tu recorrido y coordina con otros pasajeros.</p>
     </section>
 
-    <section aria-labelledby="sec-func-2">
-      <h2 id="sec-func-2" class="sr-only">Funcionalidades clave</h2>
-      <div class="cards-grid">
-        <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 1</h3>
-              <p>Contenido específico del Segmento 2.</p>
-            </div>
-            <button type="button" class="btn btn-primary" data-action="demo-action" data-msg="Acción ejecutada en Segmento 2.">
-              Acción principal
-            </button>
-          </article>
+    <!-- Filtros Establecidos: Estación, Horarios, Dinero a pagar -->
+    <section class="panel-box" aria-labelledby="filtros-seg2-title">
+      <div class="section-header">
+        <h2 id="filtros-seg2-title">Filtros de estación y horario</h2>
+        <span class="helper-hint">Selecciona estación, franja horaria y tarifa</span>
+      </div>
+
+      <form id="form-filtros-seg2" class="filters-grid">
+        <div class="field-group">
+          <label for="seg2-estacion">Estación o paradero</label>
+          <select id="seg2-estacion" name="estacion">
+            <option value="central" selected>Estación Central (Subterránea)</option>
+            <option value="canaval">Estación Canaval y Moreyra</option>
+            <option value="angamos">Paradero Angamos / Arequipa</option>
+          </select>
         </div>
 
-        <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 2</h3>
-              <p>Contenido específico del Segmento 2.</p>
-            </div>
-            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Filtros aplicados en Segmento 2.">
-              Aplicar filtro
-            </button>
-          </article>
+        <div class="field-group">
+          <label for="seg2-horario">Horarios</label>
+          <select id="seg2-horario" name="horario">
+            <option value="ahora" selected>Ahora · Hora punta (08:15 AM)</option>
+            <option value="15min">En 15 minutos (08:30 AM)</option>
+            <option value="valle">Horario valle (11:00 AM)</option>
+          </select>
         </div>
 
-        <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 3</h3>
-              <p>Contenido específico del Segmento 2.</p>
-            </div>
-            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Estado actualizado en Segmento 2.">
-              Ver estado
-            </button>
-          </article>
+        <div class="field-group">
+          <label for="seg2-dinero">Dinero a pagar</label>
+          <select id="seg2-dinero" name="dinero">
+            <option value="2.50">S/ 2.50 (Tarifa única)</option>
+            <option value="3.20" selected>S/ 3.20 (Tarifa integrada)</option>
+            <option value="1.25">S/ 1.25 (Tarifa medio pasaje)</option>
+          </select>
         </div>
+
+        <div class="field-group field-action">
+          <button type="submit" class="btn btn-accent">Consultar estación</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Cuadro Detallado de la Estación -->
+    <section class="station-detail-card" aria-labelledby="estacion-title">
+      <div class="station-header">
+        <div>
+          <span class="badge-celeste">Ficha detallada de estación</span>
+          <h2 id="estacion-title">Estación Central (Subterránea)</h2>
+        </div>
+        <div class="station-metrics">
+          <span class="metric-pill">⏱ Llega en: <strong id="st-tiempo">3 min</strong></span>
+          <span class="metric-pill">💳 Dinero: <strong id="st-dinero">S/ 3.20</strong></span>
+          <span class="metric-pill">🚌 Línea: <strong id="st-linea">Expreso 5 / Corredor 301</strong></span>
+        </div>
+      </div>
+
+      <div class="station-columns">
+        <div class="info-subcard is-benefit">
+          <h3>✓ Beneficios de la estación</h3>
+          <ul id="st-beneficios">
+            <li>Conexión directa entre Troncal, Corredores y Ciclovía subterránea.</li>
+            <li>Techado completo, iluminación LED y recarga digital sin filas.</li>
+          </ul>
+        </div>
+
+        <div class="info-subcard is-restriction">
+          <h3>⚠ Restricciones vigentes</h3>
+          <ul id="st-restricciones">
+            <li>Solo ingreso con tarjeta integrada o QR validado (no efectivo).</li>
+            <li>Puerta B cerrada por mantenimiento hasta las 10:00 AM.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="station-actions">
+        <button type="button" id="btn-accept-station" class="btn btn-accent">Aceptar esta estación y ruta</button>
+        <button type="button" id="btn-next-station" class="btn btn-secondary">Buscar otra opción</button>
       </div>
       <p id="action-status" class="status-message" role="status" aria-live="polite"></p>
     </section>
 
+    <!-- Pequeño Cuadro de Noticias y Avisos del Sistema -->
+    <section class="alerts-box" aria-labelledby="avisos-title">
+      <div class="section-header">
+        <h2 id="avisos-title">Noticias y avisos del sistema (Inicio a fin de ruta)</h2>
+        <button type="button" id="btn-refresh-alerts" class="btn btn-secondary btn-sm">Actualizar avisos</button>
+      </div>
+      <ul class="alerts-list" id="alerts-list">
+        <li>
+          <span class="alert-tag">Desvío activo</span>
+          <strong>Tramo inicial (Av. Garcilaso):</strong> Desvío temporal de 2 cuadras por obras; demora estimada +4 min.
+        </li>
+        <li>
+          <span class="alert-tag">Frecuencia</span>
+          <strong>Tramo medio (Estación Central):</strong> Flota reforzada cada 3 minutos hacia el sur.
+        </li>
+        <li>
+          <span class="alert-tag">Destino final</span>
+          <strong>Paradero terminal:</strong> Operando con normalidad y conexión habilitada a alimentadores.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Sugerencia por IA: Clasificación de Paradas (Aceptar, Rechazar o Modificar) -->
     <section class="ai-panel" aria-labelledby="ai-title-2">
       <div class="ai-header">
-        <h2 id="ai-title-2">Asistencia Inteligente (Simulación)</h2>
+        <div>
+          <h2 id="ai-title-2">Clasificación Inteligente de Paradas</h2>
+          <p class="ai-subtitle"><strong>Transparencia:</strong> Clasificación calculada por IA. Puedes aceptar, rechazar o modificar el criterio de prioridad.</p>
+        </div>
         <span class="ai-tag">Sugerido por IA</span>
       </div>
-      <p><strong>Transparencia:</strong> Criterios visibles y modificables por el usuario.</p>
-      <div class="ai-output" id="ai-suggestion">
-        Sugerencia inicial generada por el sistema para el Segmento 2.
+
+      <div class="ai-output" id="ai-suggestion" data-segment="2">
+        <strong>Clasificación IA — Nivel A (Óptima):</strong> Estación Central presenta 35% menos congestión que el paradero superficial y garantiza asiento en la Línea Expreso 5.
       </div>
+
+      <div class="ai-modify-bar">
+        <label for="ai-criteria-select">Modificar criterio IA:</label>
+        <select id="ai-criteria-select">
+          <option value="congestion" selected>Menor congestión en andén</option>
+          <option value="rapidez">Menor tiempo total de viaje</option>
+          <option value="economia">Menor costo de transbordo</option>
+        </select>
+      </div>
+
       <div class="ai-controls">
-        <button type="button" class="btn btn-primary" data-ai="accept">Aceptar sugerencia</button>
-        <button type="button" class="btn btn-secondary" data-ai="regenerate">Otra opción</button>
-        <button type="button" class="btn btn-secondary" data-ai="dismiss">Descartar (Control manual)</button>
+        <button type="button" class="btn btn-accent" data-ai="accept">Aceptar clasificación</button>
+        <button type="button" class="btn btn-secondary" data-ai="regenerate">Recalcular otra parada</button>
+        <button type="button" class="btn btn-secondary" data-ai="dismiss">Rechazar (Control manual)</button>
       </div>
       <p id="ai-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Opción para Ingresar a un Grupo de Viajeros -->
+    <section class="panel-box community-box" aria-labelledby="grupos-title">
+      <div class="section-header">
+        <div>
+          <h2 id="grupos-title">Grupos clave de viajeros en tu ruta</h2>
+          <p>Comparte reportes en tiempo real con pasajeros que recorren tu mismo corredor.</p>
+        </div>
+        <span class="badge-celeste" id="group-member-count">148 viajeros activos</span>
+      </div>
+
+      <div class="groups-grid">
+        <article class="group-item">
+          <div>
+            <h3>Grupo Corredor Azul · Tramo Norte-Centro</h3>
+            <p>Último reporte hace 2 min: <em>"Cola fluida en Estación Central, buses pasando cada 3 min."</em></p>
+          </div>
+          <button type="button" class="btn btn-accent" data-join-group="Corredor Azul · Tramo Norte-Centro">Ingresar al grupo</button>
+        </article>
+
+        <article class="group-item">
+          <div>
+            <h3>Grupo Intermodal Ciclovía + Alimentador</h3>
+            <p>Último reporte hace 5 min: <em>"Cicloestación con 12 espacios libres en Canaval y Moreyra."</em></p>
+          </div>
+          <button type="button" class="btn btn-secondary" data-join-group="Intermodal Ciclovía + Alimentador">Ingresar al grupo</button>
+        </article>
+      </div>
+
+      <div id="group-chat-drawer" class="group-chat-drawer" hidden>
+        <h3 id="active-group-title">Chat del grupo</h3>
+        <div id="group-messages" class="group-messages" aria-live="polite">
+          <p><strong>María P.:</strong> ¡Bienvenida/o! El Expreso 5 acaba de salir sin demoras.</p>
+        </div>
+        <form id="form-group-msg" class="group-msg-form">
+          <label for="group-msg-input" class="sr-only">Escribe un aviso para el grupo</label>
+          <input type="text" id="group-msg-input" placeholder="Escribe un aviso rápido para otros pasajeros...">
+          <button type="submit" class="btn btn-accent">Publicar</button>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Prototipo Funcional UX/UI · Curso HCI for UX Design (1ASI0784)</p>
+    <p>Prototipo HCI/UXUI Design · Ruta Fácil · Curso HCI for UX Design (1ASI0784)</p>
   </footer>
 </body>
 </html>

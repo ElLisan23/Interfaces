@@ -3,93 +3,195 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Segmento 3 | Plantilla HCI</title>
+  <meta name="description" content="Ruta Fácil - Interfaz accesible guiada paso a paso con voz, contraste y diccionario visual.">
+  <title>Ruta Fácil | Segmento 3: Guía Inclusiva y Voz</title>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/app.js" defer></script>
 </head>
-<body>
+<body data-page="seg3">
   <header class="site-header">
     <div class="header-inner">
-      <a href="./index.html" class="brand">NombrePlataforma</a>
-      <nav class="main-nav" aria-label="Navegación entre interfaces">
+      <a href="./index.html" class="brand" aria-label="Inicio Ruta Fácil">
+        <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284C7"/>
+          <path d="M12 6L7 30H29L24 6H12Z" fill="#111827"/>
+          <path d="M18 9V13M18 17V21M18 25V28" stroke="#F3F5F7" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>Ruta Fácil</strong>
+          <small>Movilidad Urbana Integrada</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación entre segmentos de usuario">
         <ul>
-          <li><a href="./index.html">Interfaz 1 (Seg. 1)</a></li>
-          <li><a href="./interfaz-2.html">Interfaz 2 (Seg. 2)</a></li>
-          <li><a href="./interfaz-3.html" aria-current="page">Interfaz 3 (Seg. 3)</a></li>
+          <li><a href="./index.html">Seg. 1 · Decisión Rápida</a></li>
+          <li><a href="./interfaz-2.html">Seg. 2 · Estaciones y Avisos</a></li>
+          <li><a href="./interfaz-3.html" aria-current="page">Seg. 3 · Guía Inclusiva</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="main-content">
-    <section class="hero-section">
-      <span class="segment-badge">Segmento 3</span>
-      <h1>Título Principal de la Interfaz 3</h1>
-      <p>Descripción breve orientada a la necesidad principal del tercer segmento.</p>
+    <!-- Identificación de Segmento -->
+    <section class="hero-section" aria-labelledby="hero-title-3">
+      <div class="hero-meta">
+        <span class="segment-badge">Segmento 3 · Pasajeros con baja alfabetización digital</span>
+        <span class="context-pill">Asistencia guiada por voz y lectura fácil</span>
+      </div>
+      <h1 id="hero-title-3">Viaja paso a paso con ayuda de voz y botones claros</h1>
+      <p>Puedes hablarle a la aplicación, agrandar las letras o pedir ayuda en cualquier momento.</p>
     </section>
 
-    <section aria-labelledby="sec-func-3">
-      <h2 id="sec-func-3" class="sr-only">Funcionalidades clave</h2>
-      <div class="cards-grid">
-        <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 1</h3>
-              <p>Contenido específico del Segmento 3.</p>
-            </div>
-            <button type="button" class="btn btn-primary" data-action="demo-action" data-msg="Acción ejecutada en Segmento 3.">
-              Acción principal
-            </button>
-          </article>
-        </div>
-
-        <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 2</h3>
-              <p>Contenido específico del Segmento 3.</p>
-            </div>
-            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Comparación generada en Segmento 3.">
-              Comparar
-            </button>
-          </article>
-        </div>
-
-        <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 3</h3>
-              <p>Contenido específico del Segmento 3.</p>
-            </div>
-            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Privacidad actualizada en Segmento 3.">
-              Gestionar privacidad
-            </button>
-          </article>
-        </div>
+    <!-- Opciones de Página: A+, A-, Contraste y Diccionario -->
+    <section class="a11y-toolbar" aria-label="Opciones de accesibilidad de página">
+      <span class="a11y-label">Opciones de página:</span>
+      <div class="a11y-buttons">
+        <button type="button" id="btn-font-inc" class="btn btn-secondary" aria-label="Aumentar tamaño de letra">
+          <strong>A+</strong> Agrandar letra
+        </button>
+        <button type="button" id="btn-font-dec" class="btn btn-secondary" aria-label="Disminuir tamaño de letra">
+          <strong>A-</strong> Achicar letra
+        </button>
+        <button type="button" id="btn-contrast" class="btn btn-secondary" aria-pressed="false">
+          ◐ Alto contraste
+        </button>
+        <a href="#seccion-diccionario" class="btn btn-accent">
+          📖 Diccionario fácil
+        </a>
       </div>
-      <p id="action-status" class="status-message" role="status" aria-live="polite"></p>
+      <span id="a11y-status" class="a11y-feedback" role="status" aria-live="polite">Tamaño de letra: Normal (100%)</span>
     </section>
 
-    <section class="ai-panel" aria-labelledby="ai-title-3">
-      <div class="ai-header">
-        <h2 id="ai-title-3">Asistencia Inteligente (Simulación)</h2>
-        <span class="ai-tag">Sugerido por IA</span>
+    <!-- Guía Paso a Paso + Barra de Progreso -->
+    <section class="step-guide-panel" aria-labelledby="guia-title">
+      <div class="step-guide-top">
+        <div>
+          <span class="badge-celeste">Guía paso a paso</span>
+          <h2 id="guia-title">Paso <span id="step-number">1</span> de 3: <span id="step-heading">Di o escribe a dónde quieres ir</span></h2>
+        </div>
+        <span id="step-percent" class="metric-pill">Progreso: 33%</span>
       </div>
-      <p><strong>Transparencia:</strong> El usuario verifica y decide antes de confirmar cualquier cambio.</p>
-      <div class="ai-output" id="ai-suggestion">
-        Sugerencia inicial generada por el sistema para el Segmento 3.
+
+      <progress id="guide-progress" max="100" value="33" aria-label="Progreso de la guía paso a paso">33%</progress>
+      <p id="step-instruction" class="step-instruction-text">
+        Presiona el botón grande del micrófono y di el nombre del lugar al que deseas viajar.
+      </p>
+    </section>
+
+    <!-- Recuadro Pulsa para Hablar + Transcripción y Control de IA Multimodal -->
+    <section class="voice-panel" aria-labelledby="voice-title">
+      <div class="voice-trigger-box">
+        <h2 id="voice-title">Asistente de Voz</h2>
+        <button type="button" id="btn-voice-talk" class="btn-mic" aria-pressed="false">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+          <span id="mic-label">Pulsa para hablar</span>
+        </button>
+        <p id="mic-hint" class="mic-hint">Toca el botón y habla con calma. Ejemplo: <em>"Quiero ir al Mercado Central"</em>.</p>
       </div>
-      <div class="ai-controls">
-        <button type="button" class="btn btn-primary" data-ai="accept">Aceptar sugerencia</button>
-        <button type="button" class="btn btn-secondary" data-ai="regenerate">Otra opción</button>
-        <button type="button" class="btn btn-secondary" data-ai="dismiss">Descartar (Control manual)</button>
+
+      <!-- Cuadro de Transcripción y Controles -->
+      <div class="transcription-box">
+        <div class="transcription-header">
+          <h3>Transcripción de lo que dijiste</h3>
+          <span class="ai-tag">Procesado por IA</span>
+        </div>
+
+        <div id="transcription-output" class="transcription-display" role="region" aria-live="polite">
+          "Quiero ir al Hospital Rebagliati sin hacer trasbordos difíciles"
+        </div>
+
+        <div id="manual-input-wrapper" class="manual-edit-box" hidden>
+          <label for="manual-destination-input">Escribe o corrige tu destino manualmente:</label>
+          <input type="text" id="manual-destination-input" value="Hospital Rebagliati">
+        </div>
+
+        <div class="transcription-controls">
+          <button type="button" id="btn-trans-accept" class="btn btn-accent">✓ Aceptar</button>
+          <button type="button" id="btn-trans-alt" class="btn btn-secondary">↻ Otra opción</button>
+          <button type="button" id="btn-trans-delete" class="btn btn-secondary">✕ Eliminar</button>
+          <button type="button" id="btn-trans-manual" class="btn btn-secondary">✎ Manual</button>
+        </div>
+
+        <!-- Recomendación IA sustentada con un "Por qué" + Mensaje/Botón Enviar -->
+        <div class="ai-why-box">
+          <h4>Ruta recomendada para ti: <strong>Bus Corredor Azul 301</strong></h4>
+          <p><strong>¿Por qué te recomendamos esta ruta?</strong> Porque pasa a una cuadra de donde estás, te deja en la puerta principal sin caminar mucho y cuesta solo <strong>S/ 2.50</strong>.</p>
+          <div class="send-action-row">
+            <button type="button" id="btn-send-route" class="btn btn-accent">Enviar y confirmar viaje</button>
+            <span id="send-status" class="status-message" role="status" aria-live="polite"></span>
+          </div>
+        </div>
       </div>
-      <p id="ai-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Cuadro Izquierdo: Seleccionar Ubicación Actual | Cuadro Derecho: ¿Te perdiste? -->
+    <section class="split-inclusive-grid" aria-label="Ubicación actual y asistencia de ayuda">
+      <article class="panel-box">
+        <h2>📍 Seleccionar tu ubicación</h2>
+        <p class="current-loc-banner">
+          <strong>Ubicación actual:</strong> <span id="current-location-text">Paradero Risso · Av. Arequipa cdra. 14</span>
+        </p>
+        <div class="field-group">
+          <label for="select-ubicacion">Cambiar mi punto de partida:</label>
+          <select id="select-ubicacion">
+            <option value="Paradero Risso · Av. Arequipa cdra. 14" selected>Paradero Risso · Av. Arequipa cdra. 14</option>
+            <option value="Plaza San Martín · Centro Histórico">Plaza San Martín · Centro Histórico</option>
+            <option value="Estación Angamos · Av. Aviación">Estación Angamos · Av. Aviación</option>
+          </select>
+        </div>
+      </article>
+
+      <aside class="panel-box help-lost-box" aria-labelledby="lost-title">
+        <h2 id="lost-title">🧭 ¿Te perdiste?</h2>
+        <p>No te preocupes. Nuestro asistente te guiará paso a paso con indicaciones sencillas o te comunicará con un orientador.</p>
+        <button type="button" id="btn-help-assistant" class="btn btn-accent btn-large">
+          🆘 Botón de ayuda · Guiarme al asistente
+        </button>
+        <div id="assistant-help-response" class="assistant-response" hidden role="status" aria-live="polite">
+          <strong>Asistente Ruta Fácil:</strong> Quédate en el paradero iluminado. Toma el bus <strong>301</strong> con letrero azul y pide al conductor bajar en <em>Hospital Rebagliati</em>.
+        </div>
+      </aside>
+    </section>
+
+    <!-- Parte Inferior: Pequeño Diccionario + Cuadro Atrás y Siguiente -->
+    <section class="bottom-inclusive-grid">
+      <article id="seccion-diccionario" class="panel-box dictionary-box" aria-labelledby="dict-title">
+        <h2 id="dict-title">📖 Pequeño diccionario del viajero</h2>
+        <dl class="dictionary-list">
+          <div class="dict-item">
+            <dt>Tarifa integrada</dt>
+            <dd>Pagas un solo pasaje para usar dos buses conectados sin volver a pagar completo.</dd>
+          </div>
+          <div class="dict-item">
+            <dt>Alimentador</dt>
+            <dd>Bus pequeño que te lleva desde tu barrio hasta la estación principal.</dd>
+          </div>
+          <div class="dict-item">
+            <dt>Paradero autorizado</dt>
+            <dd>Lugar oficial y seguro donde el bus tiene permiso para detenerse.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <nav class="panel-box step-nav-box" aria-label="Control de pasos de la guía">
+        <h2>Navegación de la guía</h2>
+        <p>Usa estos botones para avanzar o retroceder cuando estés listo.</p>
+        <div class="step-nav-buttons">
+          <button type="button" id="btn-step-prev" class="btn btn-secondary btn-large" disabled>← Atrás</button>
+          <button type="button" id="btn-step-next" class="btn btn-accent btn-large">Siguiente →</button>
+        </div>
+      </nav>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Prototipo Funcional UX/UI · Curso HCI for UX Design (1ASI0784)</p>
+    <p>Prototipo HCI/UX UI Design · Ruta Fácil · Curso HCI for UX Design (1ASI0784)</p>
   </footer>
 </body>
 </html>

@@ -3,96 +3,201 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Segmento 1 | Plantilla HCI</title>
+  <meta name="description" content="Ruta Fácil - Planificación rápida de viajes en transporte urbano integrado para pasajeros con poco tiempo de decisión.">
+  <title>Ruta Fácil | Segmento 1: Decisión Rápida</title>
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/app.js" defer></script>
 </head>
-<body>
+<body data-page="seg1">
   <header class="site-header">
     <div class="header-inner">
-      <a href="./index.html" class="brand">NombrePlataforma</a>
-      <nav class="main-nav" aria-label="Navegación entre interfaces">
+      <a href="./index.html" class="brand" aria-label="Inicio Ruta Fácil">
+        <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0284C7"/>
+          <path d="M12 6L7 30H29L24 6H12Z" fill="#111827"/>
+          <path d="M18 9V13M18 17V21M18 25V28" stroke="#F3F5F7" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>Ruta Fácil</strong>
+          <small>Movilidad Urbana Integrada</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación entre segmentos de usuario">
         <ul>
-          <li><a href="./index.html" aria-current="page">Interfaz 1 (Seg. 1)</a></li>
-          <li><a href="./interfaz-2.html">Interfaz 2 (Seg. 2)</a></li>
-          <li><a href="./interfaz-3.html">Interfaz 3 (Seg. 3)</a></li>
+          <li><a href="./index.html" aria-current="page">Seg. 1 · Decisión Rápida</a></li>
+          <li><a href="./interfaz-2.html">Seg. 2 · Estaciones y Avisos</a></li>
+          <li><a href="./interfaz-3.html">Seg. 3 · Guía Inclusiva</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="main-content">
-    <section class="hero-section">
-      <span class="segment-badge">Segmento 1</span>
-      <h1>Título Principal de la Interfaz 1</h1>
-      <p>Descripción breve orientada a la necesidad principal de este segmento de usuarios.</p>
+    <!-- Identificación de Segmento y Contexto -->
+    <section class="hero-section" aria-labelledby="hero-title-1">
+      <div class="hero-meta">
+        <span class="segment-badge">Segmento 1 · Pasajeros con poco tiempo de decisión</span>
+        <span class="context-pill">Destinos poco frecuentes</span>
+      </div>
+      <h1 id="hero-title-1">Encuentra la mejor ruta directa en segundos</h1>
+      <p>Compara tiempo total, tarifa integrada y políticas de seguridad en tiempo real para llegar sin rodeos a destinos que no visitas habitualmente.</p>
     </section>
 
-    <section aria-labelledby="sec-funcionalidades">
-      <h2 id="sec-funcionalidades" class="sr-only">Funcionalidades clave</h2>
-      <div class="cards-grid">
+    <!-- Filtros de Clasificación Múltiple -->
+    <section class="panel-box" aria-labelledby="filtros-seg1-title">
+      <div class="section-header">
+        <h2 id="filtros-seg1-title">Filtros rápidos de viaje</h2>
+        <span class="helper-hint">Ejemplos: Hospital Rebagliati, Plaza Norte, Parque Kennedy</span>
+      </div>
+
+      <form id="form-filtros-seg1" class="filters-grid">
+        <div class="field-group">
+          <label for="seg1-destino">Destino poco frecuente</label>
+          <input type="text" id="seg1-destino" name="destino" list="destinos-ejemplos" value="Hospital Edgardo Rebagliati" placeholder="Ej. Hospital Rebagliati">
+          <datalist id="destinos-ejemplos">
+            <option value="Hospital Edgardo Rebagliati">
+            <option value="Terminal Terrestre Plaza Norte">
+            <option value="Parque Kennedy - Miraflores">
+            <option value="Campus Universitario Villa">
+          </datalist>
+        </div>
+
+        <div class="field-group">
+          <label for="seg1-tiempo">Tiempo máximo</label>
+          <select id="seg1-tiempo" name="tiempo">
+            <option value="30" selected>Hasta 30 min</option>
+            <option value="45">Hasta 45 min</option>
+            <option value="60">Hasta 60 min</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="seg1-dinero">Dinero a pagar (máx.)</label>
+          <select id="seg1-dinero" name="dinero">
+            <option value="2.50">Hasta S/ 2.50 (Tarifa única)</option>
+            <option value="4.00" selected>Hasta S/ 4.00 (Integrada)</option>
+            <option value="6.00">Hasta S/ 6.00 (Multimodal)</option>
+          </select>
+        </div>
+
+        <div class="field-group field-action">
+          <button type="submit" class="btn btn-accent">Buscar mejor ruta</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Opciones Adecuadas en Tiempo Real -->
+    <section aria-labelledby="opciones-seg1-title">
+      <div class="section-header">
+        <h2 id="opciones-seg1-title">Opciones recomendadas en tiempo real</h2>
+        <span class="live-indicator" aria-live="polite">● Datos en vivo sincronizados</span>
+      </div>
+
+      <div class="cards-grid" id="rutas-seg1-container">
         <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 1</h3>
-              <p>Descripción concreta de la acción o información que resuelve el problema.</p>
+          <article class="card route-card is-selected" data-route-id="ruta-1" data-route-name="Corredor Azul 301 + Alimentador A12" data-route-cost="3.20" data-route-time="26 min">
+            <div class="card-body">
+              <div class="card-topline">
+                <span class="badge-celeste">Mejor ruta exacta</span>
+                <span class="metric-pill">⏱ 26 min total</span>
+                <span class="metric-pill">💳 S/ 3.20</span>
+              </div>
+              <h3>Corredor Azul 301 + Alimentador A12</h3>
+              <p>Aborda en <strong>Paradero Javier Prado (3 min)</strong>. Transbordo integrado sin salir de estación hacia <span class="dynamic-dest">Hospital Edgardo Rebagliati</span>.</p>
+              <p class="security-note"><strong>Seguridad:</strong> Paradero iluminado, cámaras 24/7 y bus con monitoreo GPS activo.</p>
             </div>
-            <button type="button" class="btn btn-primary" data-action="demo-action" data-msg="Acción de Funcionalidad 1 ejecutada correctamente.">
-              Ejecutar acción
-            </button>
+            <div class="card-actions">
+              <button type="button" class="btn btn-accent" data-select-route="ruta-1">Ruta elegida</button>
+            </div>
           </article>
         </div>
 
         <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 2</h3>
-              <p>Descripción concreta de la segunda funcionalidad definida en papel.</p>
+          <article class="card route-card" data-route-id="ruta-2" data-route-name="Troncal Metropolitano Expreso 5" data-route-cost="3.50" data-route-time="29 min">
+            <div class="card-body">
+              <div class="card-topline">
+                <span class="badge-neutral">Alternativa rápida</span>
+                <span class="metric-pill">⏱ 29 min total</span>
+                <span class="metric-pill">💳 S/ 3.50</span>
+              </div>
+              <h3>Troncal Expreso 5 + Caminata 4 min</h3>
+              <p>Salida inmediata desde <strong>Estación Canaval y Moreyra</strong>. Carril segregado libre de tráfico vehicular.</p>
+              <p class="security-note"><strong>Seguridad:</strong> Personal de orientación en estación y cruce peatonal semaforizado.</p>
             </div>
-            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Detalle de Funcionalidad 2 abierto.">
-              Ver detalle
-            </button>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" data-select-route="ruta-2">Elegir esta ruta</button>
+            </div>
           </article>
         </div>
 
         <div class="card-wrapper">
-          <article class="card">
-            <div>
-              <h3>Funcionalidad 3</h3>
-              <p>Descripción concreta de la tercera funcionalidad definida en papel.</p>
+          <article class="card route-card" data-route-id="ruta-3" data-route-name="Corredor Rojo 209 + Ciclovía Conectada" data-route-cost="2.50" data-route-time="34 min">
+            <div class="card-body">
+              <div class="card-topline">
+                <span class="badge-neutral">Más económica</span>
+                <span class="metric-pill">⏱ 34 min total</span>
+                <span class="metric-pill">💳 S/ 2.50</span>
+              </div>
+              <h3>Corredor Rojo 209 + Bici Pública</h3>
+              <p>Tarifa plana sin recargo de transbordo. Anclaje seguro frente al destino final.</p>
+              <p class="security-note"><strong>Seguridad:</strong> Ciclovía segregada con patrullaje municipal y estación vigilada.</p>
             </div>
-            <button type="button" class="btn btn-secondary" data-action="demo-action" data-msg="Preferencia guardada en Funcionalidad 3.">
-              Configurar
-            </button>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" data-select-route="ruta-3">Elegir esta ruta</button>
+            </div>
           </article>
         </div>
       </div>
       <p id="action-status" class="status-message" role="status" aria-live="polite"></p>
     </section>
 
-    <!-- Módulo de Simulación de IA / Interfaz Emergente (Requisito del examen) -->
-    <section class="ai-panel" aria-labelledby="ai-title">
+    <!-- Módulo de IA: Recomendación de Paradas + Control Humano -->
+    <section class="ai-panel" aria-labelledby="ai-title-1">
       <div class="ai-header">
-        <h2 id="ai-title">Asistencia Inteligente (Simulación)</h2>
+        <div>
+          <h2 id="ai-title-1">Sugerencia de Paradero y Ruta por IA</h2>
+          <p class="ai-subtitle"><strong>Transparencia:</strong> Recomendación generada por Inteligencia Artificial según tráfico en vivo y cercanía a tu destino.</p>
+        </div>
         <span class="ai-tag">Sugerido por IA</span>
       </div>
-      <p><strong>Transparencia:</strong> Esta recomendación se genera según tus preferencias actuales. Puedes aceptarla, editarla o descartarla.</p>
-      
-      <div class="ai-output" id="ai-suggestion">
-        Sugerencia inicial generada por el sistema para el Segmento 1.
+
+      <div class="ai-output" id="ai-suggestion" data-segment="1">
+        <strong>Paradero sugerido:</strong> Paradero Javier Prado Este (Andén B). Te ahorra 7 minutos de caminata y evita el desvío por obras en Av. Arenales.
       </div>
 
       <div class="ai-controls">
-        <button type="button" class="btn btn-primary" data-ai="accept">Aceptar sugerencia</button>
-        <button type="button" class="btn btn-secondary" data-ai="regenerate">Otra opción</button>
-        <button type="button" class="btn btn-secondary" data-ai="dismiss">Descartar (Control manual)</button>
+        <button type="button" class="btn btn-accent" data-ai="accept">Aceptar recomendación</button>
+        <button type="button" class="btn btn-secondary" data-ai="regenerate">Brindar otra opción</button>
+        <button type="button" class="btn btn-secondary" data-ai="dismiss">Descartar (Elegir manualmente)</button>
       </div>
       <p id="ai-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Cuadro de Pago con Visibilidad del Estado del Sistema -->
+    <section class="payment-panel" aria-labelledby="pago-title-1">
+      <div class="payment-info">
+        <div class="payment-header">
+          <h2 id="pago-title-1">Resumen y Pago Integrado</h2>
+          <span id="payment-badge" class="payment-status is-pending" role="status" aria-live="polite">
+            ⚠ Todavía no se efectuó el pago
+          </span>
+        </div>
+        <p id="payment-route-summary">
+          <strong>Ruta seleccionada:</strong> Corredor Azul 301 + Alimentador A12 · <strong>Total a pagar:</strong> S/ 3.20
+        </p>
+        <p class="payment-hint">Prevención de errores: Verifica tu ruta antes de confirmar. Puedes revertir el pago antes de abordar.</p>
+      </div>
+
+      <div class="payment-actions">
+        <button type="button" id="btn-confirm-payment" class="btn btn-accent">Confirmar pago ahora</button>
+        <button type="button" id="btn-cancel-payment" class="btn btn-secondary" hidden>Revertir pago</button>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Prototipo Funcional UX/UI · Curso HCI for UX Design (1ASI0784)</p>
+    <p>Prototipo HCI/UXUI Design · Ruta Fácil · Curso HCI for UX Design (1ASI0784)</p>
   </footer>
 </body>
-</html> 
+</html>
